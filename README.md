@@ -20,25 +20,31 @@ A lightweight, browser-based writing application inspired by typehere.cc, design
 
 🖥️ Tech Stack
 Technology	Usage
+
 HTML5	Page structure
+
 CSS3	Styling & theming
+
 JavaScript (Vanilla)	Logic, cookies, UI behavior
+
 Browser Cookies	Persistent storage
 
 📁 Project Structure
-typehere/
-├── index.html      # Main HTML structure
-├── style.css       # Styling and themes
-├── script.js       # Application logic
-└── README.md       # Project documentation
+<img width="349" height="123" alt="image" src="https://github.com/user-attachments/assets/b39998ed-2fb7-49d9-bc47-903dda92e4c7" />
+
 
 🧠 How It Works
 
 User enters a page name
+
 The page name acts as a unique key
+
 Typed content is automatically saved in browser cookies
+
 Theme preference (dark/light) is also saved
+
 On refresh, both text and theme are restored
+
 Content can be downloaded as a .txt file anytime
 
 📸 UI Preview 
@@ -48,8 +54,11 @@ Content can be downloaded as a .txt file anytime
 ⬇️ Download Feature Explained
 
 Converts typed text into a Blob
+
 Generates a temporary object URL
+
 Triggers a download with the filename:
+
 <page-name>.txt
 
 
