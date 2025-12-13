@@ -5,11 +5,17 @@ A lightweight, browser-based writing application inspired by typehere.cc, design
 🚀 Live Features
 
 📝 Instant Writing Interface – Start typing immediately after entering a page name
+
 💾 Auto-Save Using Cookies – Text is saved automatically and restored on refresh
+
 📄 Page-Wise Storage – Different page names store independent content
+
 🌗 Dark / Light Mode Toggle – Theme preference is saved and restored
+
 🎨 Dynamic Text Color – White text in dark mode, black in light mode
+
 ⬇️ Download as .txt – Export your content instantly
+
 ⚡ No Backend Required – Fully client-side application
 
 🖥️ Tech Stack
