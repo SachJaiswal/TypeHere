@@ -1,25 +1,18 @@
-document.addEventListener("DOMContentLoaded", () => {
-    const typingCanvas = document.getElementById("typingCanvas");
-    const pageNameInput = document.getElementById("pageName");
-    const themeToggle = document.getElementById("themeToggle");
+document.addEventListener('DOMContentLoaded', () => {
+    const typingCanvas = document.getElementById('typingCanvas');
+    const themeToggle = document.getElementById('themeToggle');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const pageNameInput = document.getElementById('pageName');
 
-    /* ---------------- COOKIE HELPERS ---------------- */
-    function setCookie(name, value, days = 365) {
-        const expires = new Date(Date.now() + days * 86400000).toUTCString();
-        document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/`;
-    }
+    typingCanvas.value = localStorage.getItem('storedText') || '';
 
-    function getCookie(name) {
-        const cookies = document.cookie.split("; ");
-        for (let c of cookies) {
-            const [key, value] = c.split("=");
-            if (key === name) return decodeURIComponent(value);
-        }
-        return "";
-    }
+    typingCanvas.addEventListener('input', () => {
+        localStorage.setItem('storedText', typingCanvas.value);
+    });
+
 
     /* ---------------- THEME HANDLING ---------------- */
-    const savedTheme = getCookie("theme") || "light";
+    const savedTheme = localStorage.getItem("theme") || "light";
     document.body.className = savedTheme;
     themeToggle.textContent = savedTheme === "dark" ? "☀️" : "🌙";
 
@@ -27,51 +20,35 @@ document.addEventListener("DOMContentLoaded", () => {
         const newTheme = document.body.classList.contains("dark") ? "light" : "dark";
         document.body.className = newTheme;
         themeToggle.textContent = newTheme === "dark" ? "☀️" : "🌙";
-        setCookie("theme", newTheme);
+        localStorage.setItem("theme", newTheme);
     });
 
     /* ---------------- PAGE STORAGE ---------------- */
-    pageNameInput.value = getCookie("currentPage") || "";
-
-    function loadPageContent() {
-        const pageName = pageNameInput.value.trim();
-        if (!pageName) return;
-        typingCanvas.value = getCookie(`page_${pageName}`) || "";
-        setCookie("currentPage", pageName);
-    }
-
-    pageNameInput.addEventListener("change", loadPageContent);
-
-    typingCanvas.addEventListener("input", () => {
-        const pageName = pageNameInput.value.trim();
-        if (!pageName) return;
-        setCookie(`page_${pageName}`, typingCanvas.value);
+    pageNameInput.value = localStorage.getItem('pageName') || '';
+    pageNameInput.addEventListener('input', () => {
+        localStorage.setItem('pageName', pageNameInput.value);
     });
 
-    // Load previous page if exists
-    loadPageContent();
-    const downloadBtn = document.getElementById("downloadBtn");
+    /* ---------------- DOWNLOAD FEATURE ---------------- */
+    downloadBtn.addEventListener("click", () => {
+        const pageName = pageNameInput.value.trim() || "typehere";
+        const textContent = typingCanvas.value;
 
-downloadBtn.addEventListener("click", () => {
-    const pageName = pageNameInput.value.trim() || "typehere";
-    const textContent = typingCanvas.value;
+        if (!textContent) {
+            alert("Nothing to download!");
+            return;
+        }
 
-    if (!textContent) {
-        alert("Nothing to download!");
-        return;
-    }
+        const blob = new Blob([textContent], { type: "text/plain" });
+        const url = URL.createObjectURL(blob);
 
-    const blob = new Blob([textContent], { type: "text/plain" });
-    const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${pageName}.txt`;
+        document.body.appendChild(a);
+        a.click();
 
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${pageName}.txt`;
-    document.body.appendChild(a);
-    a.click();
-
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-});
-
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    });
 });
